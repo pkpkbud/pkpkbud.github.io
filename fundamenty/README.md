@@ -75,7 +75,10 @@ W oknie można zdefiniować `Głębokość posadowienia`, którą należy liczy�
 poziomu naziomu. Pole zmienia kolor na pomarańczowy, gdy głębokość jest mniejsza niż
 zalecane 0,5 m (p. 2.2.2 normy *PN-81 B-03020*), bo takie zagłębienie wymaga uzasadnienia.
 W celu uwzględnienia sił wyporu spowodowanych wodą gruntową należy określić
-`Poziom wody gruntowej`.
+`Poziom wody gruntowej`. Wypór zmniejsza nadkład i ciężar gruntu w nośności podłoża,
+a także ciężar fundamentu i gruntu nad nim - od ciężarów odejmowane jest parcie wody
+na podstawę (`Uk` w notce), przy sprawdzeniu na innej głębokości także na bryłę gruntu
+pod podstawą.
 
 Opcja `Sprawdź podłoże na innej głębokości` służy do uwzględnienia sytuacji, gdy
 warstwa o niższych parametrach geotechnicznych zalega na głębokości mniejszej niż 2B
@@ -137,6 +140,15 @@ odznaczyć opcję `Długość`. Wymiary słupa, ściany oraz dane fundamentu są
 z opisu podpory z wyjątkiem słupów okrągłych. Aby je zadać, należy zaznaczyć opcję
 `Okrągły`. W innych przypadkach są przyjmowane wartości domyślne.
 
+Zaznaczenie opcji `Schodkowa` pod wysokością fundamentu otwiera okienko z wymiarami
+górnego stopnia: w stopie `xg`, `yg` i wysokość `dg`, w ławie szerokość `bg` i wysokość
+`dg`. Stopień stoi współosiowo ze słupem lub ścianą, a płyta pod nim ma wysokość
+`df - dg`, nie mniejszą niż 0,15 m. Wymiar stopnia jest daną projektową - mimośród
+słupa lub ściany nie pozwoli wyjść stopniem poza podstawę, a w okienku stopnia nie
+można powiększyć stopnia poza podstawę. Dwuklik na opcji otwiera okienko ponownie, a po
+najechaniu kursorem myszy widać zadane wymiary. Stopa schodkowa nie łączy się
+z podstawą okrągłą.
+
 ![image](https://github.com/pkpkbud/fundamenty/assets/55211992/7c280982-7f00-4da0-ae3f-20141f9460d6)
 
 **Ramka z wynikami u dołu**, która aktualizuje się po zmianie wartości parametrów
@@ -182,9 +194,16 @@ dopuszczalnymi z normy *PN-93 B-03201* lub z książki dr inż. Olgierda Puły
 
 ![Wyniki sprawdzenia podłoża](wyniki_podloze.png)
 
+Ciężar fundamentu i gruntu nad nim jest mnożony przez częściowy współczynnik 1,35,
+gdy działa niekorzystnie (docisk), a przez 1,0, gdy przytrzymuje fundament (odrywanie).
+Warunek rdzenia podstawy stopy dotyczy sumy |ex / x| + |ey / y|, więc mimośrody
+w obu kierunkach sumują się niezależnie od znaku.
+
 Moduł sprawdza, czy element można zaprojektować jako niezbrojony zgodnie z
 p. 12.9.3 normy *PN-EN 1992-1-1*. Wynik koloru pomarańczowego oznacza, że wysokość
-fundamentu jest mniejsza niż zalecany podwójny wysięg odsadzki.
+fundamentu jest mniejsza niż zalecany podwójny wysięg odsadzki. W fundamencie
+schodkowym ten sam warunek sprawdzany jest także dla płyty pod stopniem, z jej
+wysokością i wysięgiem poza stopniem, a w wynikach pokazany jest warunek decydujący.
 
 ![Wynik stopy niezbrojonej](wyniki_niezbrojony.png)
 
@@ -195,15 +214,25 @@ oraz założonego `As,prov` dotyczą zbrojenia na całej długości krawędzi fu
 W przypadku ław fundamentowych nie uwzględniono konstrukcyjnego zbrojenia podłużnego.
 W przypadku stóp fundamentowych momenty gnące są wyznaczane domyślnie
 *metodą wydzielonych wsporników prostokątnych*, alternatywnie można wybrać
-*metodę wydzielonych wsporników trapezowych* w oknie `Ustawienia`.
+*metodę wydzielonych wsporników trapezowych* w oknie `Ustawienia`. W obu metodach
+długość wspornika wynika z położenia słupa względem krawędzi stopy, a mimośród
+obciążenia jest uwzględniony w naciskach na podłoże.
 Przyjęto, że zbrojenie w kierunku dłuższego boku stopy jest układane dołem
-(kierunek Y w przypadku stopy kwadratowej).
+(kierunek Y w przypadku stopy kwadratowej). W fundamencie schodkowym zbrojenie
+wymiarowane jest także w przekroju na krawędzi stopnia, z wysokością użyteczną płyty
+pod stopniem i bez cofania przekroju, ponieważ stopień jest monolityczny z płytą.
+Decyduje gorszy z przekrojów, który wraz z momentem podany jest w notce i po
+najechaniu kursorem myszy na opis warunku.
 
 Nośność fundamentu na przebicie (przez ścinanie) jest sprawdzana: dla stopy na
 obwodach kontrolnych leżących w odległości od 0,5d do 2d (co 0,1) od skraju słupa w
 myśl p. 6.4.2 (2) *PN-EN 1992-1-1*, a dla ławy w odległości 1d od skraju ściany.
 Odległość krytyczna podana jest w opisie warunku. W przypadku, gdy obwód kontrolny
 wykracza poza obręb powierzchni stopy nie zachodzi mechanizm przebicia.
+W fundamencie schodkowym, podobnie jak przy głowicy słupa wg p. 6.4.2(8)÷(11),
+obwody wokół słupa liczone są z pełną wysokością tylko w obrębie stopnia, a w płycie
+sprawdzany jest obwód wokół stopnia (w ławie przekrój w odległości d od stopnia)
+z wysokością użyteczną płyty. W wynikach pokazany jest obwód decydujący.
 
 ![Wyniki wymiarowania zbrojenia](wyniki_zbrojenie.png)
 
@@ -211,6 +240,10 @@ wykracza poza obręb powierzchni stopy nie zachodzi mechanizm przebicia.
 przypadku stopy lub przekrój poprzeczny w przypadku ławy, wraz z przebiegiem i
 wartościami naprężeń maksymalnych i minimalnych na każdej krawędzi. Dodatkowo na
 rysunku jest układ osi, schematyczne zbrojenie oraz poziomy w przypadku ławy.
+W przypadku stopy rysunek ma zakładki `Rzut`, `Przekrój X` i `Przekrój Y` - przekroje
+przez oś stopy pokazują poziomy, stopień, zbrojenie i naciski na krawędziach w danym
+kierunku. Na przekrojach stopy i ławy linia przerywana pokazuje sprawdzany obwód
+przebicia od lica słupa, ściany lub stopnia, z odległością jak w opisie warunku.
 Rysunek można przybliżać za pomocą pokrętła myszy oraz przesuwać trzymając lewy
 przycisk myszy. Przydaje się to w przypadku, gdy opisy są blisko siebie i są trudne
 do odczytania. Optymalne położenie rysunku w oknie najłatwiej uzyskać akceptując
@@ -222,7 +255,8 @@ ponownie dowolny parametr klawiszem `Enter` lub przyciskiem `Oblicz`.
 - Przycisk `Oblicz` aktualizuje rysunek i część z wynikami dla zadanych wartości.
 - Przycisk `Dobierz` w sposób iteracyjny szuka geometrii fundamentu, która spełnia
 wszystkie warunki sprawdzenia podłoża (nie dopuszcza odrywania). Jako kryterium
-optymalnej geometrii przyjęto najmniejszą powierzchnię podstawy. W przypadku stopy
+optymalnej geometrii przyjęto najmniejszą powierzchnię podstawy. Wymiary stopnia
+fundamentu schodkowego pozostają bez zmian, a podstawa zawsze go obejmuje. W przypadku stopy
 fundamentowej maksymalną proporcję długości do szerokości można zmienić w oknie
 `Ustawienia`. Obliczenia są przeprowadzane w tle i przy obwiedni sił,
 dużych wartościach sił lub słabym podłożu mogą trwać dłuższą chwilę.
@@ -255,7 +289,8 @@ lokalizacji na dysku.
 plików z danymi.
 - Przycisk `Do schowka` kopiuje listę z notką obliczeniową do schowka. Po zamknięciu
 modułu schowek zostaje wyczyszczony.
-- Przycisk `Do Worda` otwiera nowy dokument zawierający notkę obliczeniową z rysunkiem.
+- Przycisk `Do Worda` otwiera nowy dokument zawierający notkę obliczeniową z rysunkiem,
+w przypadku stopy z rzutem i ostatnio oglądanym przekrojem obok siebie.
 Ponowne naciśnięcie przycisku powoduje dopisanie wyników do otwartego dokumentu.
 W przypadku posiadania innego pakietu niż *Microsoft Office*, jest tworzony i otwierany
 nowy plik *Nazwa_zadania.STO.DOCX* w lokalizacji zadania.
