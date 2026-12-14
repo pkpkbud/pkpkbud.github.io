@@ -22,13 +22,15 @@ pola lub wciskając klawisze strzałek `↑`-`↓` na klawiaturze.
 
 ### Uruchomienie
 
-Moduł uruchamia się skrótem `Projektowanie ściany oporowej` z pulpitu albo plikiem
-`oporowa.exe` z lokalizacji instalacji (np. *C:\ABC6\EXE*). Wszystkie dane podaje się
-w oknach modułu. Zapisany wcześniej plik z końcówką *.OPO* można otworzyć od razu,
-przeciągając go na skrót modułu.
+Moduł uruchamia się z pierwszej planszy programu **ABC** odnośnikiem `oporowe` w ramce
+`Dodatki` albo plikiem `oporowa.exe` z lokalizacji instalacji (np. *C:\ABC6\EXE*).
+Wszystkie dane podaje się w oknach modułu. Zapisany wcześniej plik z końcówką *.OPO*
+otwiera się w module dwukrotnym kliknięciem - instalacja kojarzy to rozszerzenie z plikiem
+`oporowa.exe`.
 
-**Licencję rejestruje się, uruchamiając raz dowolny moduł z poziomu programu ABC**
-(także w trybie DEMO), bo tylko wtedy znany jest numer klucza.
+**Pierwsze uruchomienie należy wykonać z poziomu programu ABC**, bo tylko wtedy znany
+jest numer licencji. Moduł uruchomiony z planszy przejmuje też jej kolor i jest zawsze na
+wierzchu.
 
 ### Podłoże
 
@@ -183,9 +185,12 @@ podanym w nawiasie:
 - Zbrojenie rozdzielcze.
 - Ścinanie bez zbrojenia poprzecznego.
 - Stan graniczny zarysowania według punktu 7.3, uzupełniony normą *PN-EN 1992-3*
-w klasach szczelności 1 i 2. Gdy przekrój nie jest zarysowany, podany jest napis
-`brak rys`.
+w klasach szczelności 1 i 2. Gdy przekrój nie jest zarysowany, warunek nie jest
+pokazywany.
 - Zasięg strefy ściskanej w klasie szczelności 2.
+- Rozstaw prętów w strefie największych momentów według punktu 9.3.1.1(3): zbrojenia
+głównego smax = 2h ≤ 250 mm, rozdzielczego smax = 3h ≤ 400 mm, gdzie h to najmniejsza
+grubość płyt, ponieważ zbrojenie jest wspólne.
 
 W ścianie masywnej zamiast zbrojenia sprawdzane jest zginanie z siłą podłużną i ścinanie
 płyty ściennej oraz zginanie płyty fundamentowej z betonu niezbrojonego według
@@ -194,8 +199,11 @@ rozdziału 12 normy *PN-EN 1992-1-1*.
 **Ramka przycisków po prawej** stronie zawierająca następujące funkcje:
 - Przycisk `Oblicz` aktualizuje rysunek i część z wynikami dla zadanych wartości.
 - Przycisk `Dobierz` szuka najmniejszego wysięgu wspornika `B` przy zadanej szerokości
-odsadzki `S`, który spełnia stany graniczne podłoża, a następnie dobiera średnice
-i rozstawy prętów. W ścianie masywnej dobiera też grubości płyt. W nawiasie na przycisku
+odsadzki `S`, który spełnia stany graniczne podłoża, a następnie dobiera rozstawy prętów
+przy średnicach wybranych przez projektanta: największy rozstaw będący wielokrotnością
+5 cm, w miarę możliwości nie mniejszy niż 10 cm i nie większy niż smax. Większa średnica
+dobierana jest tylko wtedy, gdy wybrana nie wystarcza. W ścianie masywnej dobiera też
+grubości płyt. W nawiasie na przycisku
 podana jest objętość betonu na 1 m ściany.
 - Przycisk `Podłoże` otwiera ponownie wcześniej opisane okno [Podłoże](#podłoże).
 - Przycisk `Obciążenia` otwiera opisane niżej okno [Obciążenia](#obciążenia).

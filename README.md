@@ -14,7 +14,7 @@ Szczegółowy opis działania zawierają [instrukcje](#instrukcje) poszczególny
 - [Stopy i ławy](https://pkpkbud.github.io/fundamenty/)
 - [Ściany murowe i żelbetowe](https://pkpkbud.github.io/sciany/)
 - [Ściany oporowe](https://pkpkbud.github.io/oporowa/)
-- Pręty żelbetowe - w przygotowaniu
+- [Pręty żelbetowe](https://pkpkbud.github.io/prety/)
 
 ## Zakup
 

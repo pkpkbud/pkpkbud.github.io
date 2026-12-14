@@ -30,14 +30,16 @@ pola lub wciskając klawisze strzałek `↑`-`↓` na klawiaturze.
 
 ### Uruchomienie
 
-Moduł można uruchomić samodzielnie w trybie kalkulatora. W tym celu należy uruchomić
-odpowiedni skrót z pulpitu, alternatywnie plik `mury.exe` lub `zelbet.exe`
-z lokalizacji instalacji (np. *C:\ABC6\EXE*). Plik `mury.exe` uruchamia kalkulator
-do projektowania ścian murowych, natomiast `zelbet.exe` uruchamia kalkulator do
-projektowania ścian żelbetowych.
+Moduł można uruchomić samodzielnie w trybie kalkulatora. W tym celu należy wybrać
+odnośnik `murowe` lub `żelbetowe` w ramce `Dodatki` na pierwszej planszy programu
+**ABC**, alternatywnie plik `mury.exe` lub `zelbet.exe` z lokalizacji instalacji
+(np. *C:\ABC6\EXE*). Odnośnik `murowe` i plik `mury.exe` uruchamiają kalkulator
+do projektowania ścian murowych, natomiast `żelbetowe` i `zelbet.exe` - kalkulator
+do projektowania ścian żelbetowych.
 **Pierwsze uruchomienie należy wykonać z poziomu programu ABC.**
-
-![image](https://github.com/user-attachments/assets/e28004e6-35af-4dd7-b590-d9aada4b6fc4)
+Zapisany wcześniej plik z końcówką *.MUR* lub *.BET* otwiera się w odpowiednim module
+dwukrotnym kliknięciem - instalacja kojarzy te rozszerzenia z plikami `mury.exe`
+i `zelbet.exe`.
 
 W programach **ABC** dla podpór typu `Ściana` można zaprojektować ścianę murową
 lub żelbetową. Odpowiedni moduł uruchamia się w zależności od rodzaju podpory.

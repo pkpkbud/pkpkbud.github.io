@@ -29,11 +29,14 @@ pola lub wciskając klawisze strzałek `↑`-`↓` na klawiaturze.
 
 ### Uruchomienie
 
-Moduł można uruchomić samodzielnie w trybie kalkulatora. W tym celu należy uruchomić
-skrót z pulpitu albo odpowiedni plik `stopa.exe` lub `lawa.exe` z lokalizacji instalacji
+Moduł można uruchomić samodzielnie w trybie kalkulatora. W tym celu należy wybrać
+odnośnik `Stopy` lub `Ławy` w ramce `Dodatki` na pierwszej planszy programu **ABC**,
+alternatywnie odpowiedni plik `stopa.exe` lub `lawa.exe` z lokalizacji instalacji
 (np. *C:\ABC6\EXE*). **Pierwsze uruchomienie należy wykonać z poziomu programu ABC.**
-
-![image](https://github.com/user-attachments/assets/2f8600b2-e011-4c78-8b2b-64817a7e84dd)
+Zapisany wcześniej plik z końcówką *.STO* otwiera się dwukrotnym kliknięciem w module stopy -
+instalacja kojarzy to rozszerzenie z plikiem `stopa.exe`. Ławy zapisuje się w plikach z tą
+samą końcówką, więc plik ławy otwiera się przyciskiem `Wczytaj` w module ławy, przeciągając
+go na plik `lawa.exe` albo poleceniem `Otwórz za pomocą` → `Wybierz inną aplikację`.
 
 W każdym typie zadania, w którym wprowadzono podpory węzłowe lub typu `Słup` można
 zaprojektować stopę fundamentową. W programach **ABC** dla podpór liniowych lub typu
@@ -234,6 +237,10 @@ obwody wokół słupa liczone są z pełną wysokością tylko w obrębie stopni
 sprawdzany jest obwód wokół stopnia (w ławie przekrój w odległości d od stopnia)
 z wysokością użyteczną płyty. W wynikach pokazany jest obwód decydujący.
 
+Rozstaw prętów (w stopie większy z rozstawów w kierunkach X i Y) sprawdzany jest
+z warunkiem p. 9.3.1.1(3) dla zbrojenia głównego w strefie największych momentów:
+smax = 2h ≤ 250 mm, gdzie h to grubość płyty (w fundamencie schodkowym płyty pod stopniem).
+
 ![Wyniki wymiarowania zbrojenia](wyniki_zbrojenie.png)
 
 **Rysunek w centralnej części** przedstawia geometrię fundamentu w rzucie z góry w
@@ -258,7 +265,16 @@ wszystkie warunki sprawdzenia podłoża (nie dopuszcza odrywania). Jako kryteriu
 optymalnej geometrii przyjęto najmniejszą powierzchnię podstawy. Wymiary stopnia
 fundamentu schodkowego pozostają bez zmian, a podstawa zawsze go obejmuje. W przypadku stopy
 fundamentowej maksymalną proporcję długości do szerokości można zmienić w oknie
-`Ustawienia`. Obliczenia są przeprowadzane w tle i przy obwiedni sił,
+`Ustawienia`. Dla dobranej podstawy i wysokości podanej przez projektanta dobierane są
+następnie rozstawy prętów (w stopie w obu kierunkach) przy średnicy wybranej przez
+projektanta: największy rozstaw będący wielokrotnością 5 cm, w miarę możliwości nie
+mniejszy niż 10 cm i nie większy niż smax, przy którym spełniony jest warunek zbrojenia na
+zginanie. Większa średnica dobierana jest tylko wtedy, gdy wybrana nie wystarcza. Gdy nie jest
+spełniony warunek przebicia (w ławie ścinania), zbrojenie zwiększa się we wszystkich
+kierunkach do trzykrotności wymaganego; jeżeli i to nie wystarcza, pozostaje zbrojenie ze
+zginania, a o przebiciu decyduje wysokość fundamentu. Fundament, który nie wymaga zbrojenia
+obliczeniowego, zachowuje pręty podane przez projektanta. Obliczenia są przeprowadzane
+w tle i przy obwiedni sił,
 dużych wartościach sił lub słabym podłożu mogą trwać dłuższą chwilę.
 - Przycisk `Podłoże` otwiera ponownie wcześniej opisane okno [Podłoże](#podłoże).
 - Przycisk `Obciążenia` otwiera okno z wartościami obliczeniowych sił skupionych i
