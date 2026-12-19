@@ -54,10 +54,14 @@ projektowanie. Składa się z opisanych poniżej elementów.
 **Ramka z danymi po lewej stronie**, gdzie należy podać wartości dotyczące materiałów,
 otuliny oraz zbrojenia. `Opis` można dowolnie modyfikować, domyślnie wpisana jest nazwa
 miejsca z programu **ABC** i numery węzłów. Pręt można podzielić na maksymalnie pięć odcinków o różnym
-zbrojeniu górnym, dolnym i rozstawie strzemion. `do x` to koniec odcinka liczony od
-pierwszego węzła. Przy prętach górnych i dolnych można dodać pręty dodatkowe o innej
-średnicy, a przycisk `=>` przepisuje średnice prętów górnych na dolne. Strzemiona `Auto`
-są dwucięte lub czterocięte w zależności od rozmieszczenia prętów. Przycisk
+zbrojeniu dolnym, górnym i rozstawie strzemion. `do x` to koniec odcinka liczony od
+pierwszego węzła. Przy prętach dolnych i górnych można dodać pręty dodatkowe o innej
+średnicy, a przycisk `=>` przepisuje średnice prętów dolnych na górne. Strzemiona `Auto`
+mogą być czterocięte przy szerokości większej niż 350 mm: w belce z więcej niż trzema
+prętami rozciąganymi (*PN-B-03264*), a w słupie, gdy pręt leży dalej niż 150 mm od
+naroża strzemienia (p. 9.5.3(6) normy *PN-EN 1992-1-1*). Strzemiona `4-cięte` można też
+wybrać samemu przy każdej szerokości przekroju prostokątnego lub teowego, gdy górą
+i dołem są co najmniej cztery pręty. Przycisk
 `Obliczenie otulenia` otwiera okno, gdzie można sprawdzić i zastosować nominalne
 otulenie betonem zbrojenia wg p. 4.4.1 normy PN-EN 1992-1-1. Pod ramką pokazany jest
 przekrój wybranego odcinka.
@@ -114,6 +118,8 @@ pręta i przekrojami wszystkich odcinków. Ponowne naciśnięcie przycisku powod
 dopisanie wyników do otwartego dokumentu. W przypadku posiadania innego pakietu niż
 *Microsoft Office*, jest tworzony i otwierany nowy plik *Nazwa_zadania.PRT.DOCX*
 w lokalizacji zadania.
+- Przycisk `Do DXF` zapisuje rysunek zbrojeniowy pręta z wykazem stali do programu CAD,
+co opisano w części [Rysunek DXF](#rysunek-dxf).
 - Przycisk `Aktualizuj` sprawdza, czy jest uruchomiona aktualna wersja pakietu oraz w
 razie potrzeby umożliwia pobranie i aktualizację do najnowszej wersji. Plik instalacyjny
 jest pobierany w tle, trzeba poczekać na jego pobranie. Następnie moduł jest wyłączany
@@ -127,3 +133,33 @@ innymi oknami (domyślnie włączony przy uruchamianiu z programu **ABC**).
 - Zaznaczenie opcji `Wymiary na rysunku` pokazuje linie wymiarowe odcinków i pręta.
 - Zaznaczenie opcji `Domyślne` powoduje, że po zamknięciu modułu bieżące ustawienia
 zostają zapisane jako domyślne do wymiarowania kolejnych miejsc.
+
+### Rysunek DXF
+
+![Okno Do DXF](do_dxf.png)
+
+Przycisk `Do DXF` otwiera okno z ustawieniami rysunku. Element narysowany jest zawsze w
+skali 1:1 w milimetrach, a `Skala wydruku` zmienia tylko wielkość opisów, wymiarów i
+kreskowania. Po naciśnięciu `Zapisz` wybiera się nazwę pliku, a rysunek otwiera się w
+programie przypisanym do plików *.DXF*. Wybrane ustawienia są zapamiętywane razem z
+danymi elementu.
+
+Rysunek zawiera widok belki lub słupa, przekroje odcinków o różnym zbrojeniu, pręty
+i strzemiona wyciągnięte z przekroju oraz wykaz stali dla podanej w oknie liczby
+jednakowych elementów:
+- Pręty obejmują odcinki, w których są potrzebne, i są przedłużone o zakotwienie
+z uwzględnieniem przesunięcia wykresu momentów.
+- Pręty górne belki sięgające jej końca są zagięte w dół. Gdy zagięcie nie mieści całej
+długości zakotwienia `lbd`, podana jest ona w uwagach i należy ją zapewnić w podporze.
+- Rozstaw strzemion w odcinku nie jest większy niż przyjęty w obliczeniach. Pierwsze
+i ostatnie leży 50 mm od końca pręta.
+- Strzemiona czterocięte to dwa jednakowe strzemiona zachodzące na siebie w środku
+szerokości.
+- Pręty boczne słupa leżące dalej niż 150 mm od naroża strzemienia mają spinki.
+
+![Rysunek zbrojeniowy belki](rysunek_dxf.png)
+
+Długości prętów liczone są w osiach węzłów, bez prętów łączących z sąsiednimi
+elementami. Pręty dłuższe niż 12 m należy łączyć na zakład, długość zakładów nie jest
+ujęta w wykazie. Rysunek jest podstawą do dalszego opracowania w programie CAD i wymaga
+sprawdzenia przez projektanta.

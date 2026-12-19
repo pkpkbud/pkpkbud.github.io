@@ -302,6 +302,9 @@ modułu schowek zostaje wyczyszczony.
 naciśnięcie przycisku powoduje dopisanie wyników do otwartego dokumentu. W przypadku
 posiadania innego pakietu niż *Microsoft Office*, jest tworzony i otwierany
 nowy plik *Nazwa_zadania.MUR.DOCX* lub *Nazwa_zadania.BET.DOCX* w lokalizacji zadania.
+- Przycisk `Do DXF` zapisuje rysunek zbrojeniowy ściany żelbetowej z wykazem stali do
+programu CAD, co opisano w części [Rysunek DXF](#rysunek-dxf). Przycisk jest aktywny po
+włączeniu opcji `Ściana zbrojona`, nie ma go w module ścian murowych.
 - Przycisk `Aktualizuj` sprawdza, czy jest uruchomiona aktualna wersja pakietu oraz w
 razie potrzeby umożliwia pobranie i aktualizację do najnowszej wersji. Plik instalacyjny
 jest pobierany w tle, trzeba poczekać na jego pobranie. Następnie moduł jest wyłączany
@@ -315,3 +318,30 @@ innymi oknami (domyślnie włączony przy uruchamianiu z programu **ABC**).
 - Zaznaczenie opcji `Domyślne` powoduje, że po zamknięciu modułu bieżące ustawienia
 zostają zapisane jako domyślne do wymiarowania kolejnych miejsc.
 
+### Rysunek DXF
+
+![Okno Do DXF](zelbet_do_dxf.png)
+
+Przycisk `Do DXF` w module ścian żelbetowych otwiera okno z ustawieniami rysunku.
+Element narysowany jest zawsze w skali 1:1 w milimetrach, a `Skala wydruku` zmienia
+tylko wielkość opisów, wymiarów i kreskowania. Po naciśnięciu `Zapisz` wybiera się nazwę
+pliku, a rysunek otwiera się w programie przypisanym do plików *.DXF*. Wybrane
+ustawienia są zapamiętywane razem z danymi elementu.
+
+Rysunek zawiera widok i przekrój ściany, pręty wyciągnięte oraz wykaz stali. Pręty
+poziome leżą bliżej powierzchni ściany niż pionowe, jak w obliczeniach. Skrajne pręty
+leżą przy otulinie, a pozostałe w równych odstępach, nie większych niż rozstaw przyjęty
+w obliczeniach. Rozstaw na rysunku może być więc mniejszy, a masa stali w wykazie nieco
+większa niż w notce obliczeniowej. Siatki łączą spinki, co najmniej 4 szt./m² według p.
+9.6.4(2) normy *PN-EN 1992-1-1*, oznaczone na widoku krzyżykami.
+
+Wykaz stali dotyczy długości ściany podanej na planszy głównej. Gdy opcja `Długość` jest
+odznaczona, na widoku pokazany jest wycinek ściany, a długość odcinka do wykazu podaje
+się w oknie. Pręty dłuższe niż 12 m należy łączyć na zakład, długość zakładów nie jest
+ujęta w wykazie.
+
+![Rysunek zbrojeniowy ściany](zelbet_rysunek_dxf.png)
+
+Rysunek nie zawiera zbrojenia naroży, krawędzi i otworów ani zakładów z prętami innych
+kondygnacji. Rysunek jest podstawą do dalszego opracowania w programie CAD i wymaga
+sprawdzenia przez projektanta.

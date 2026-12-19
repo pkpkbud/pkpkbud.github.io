@@ -220,6 +220,9 @@ modułu schowek zostaje wyczyszczony.
 Ponowne naciśnięcie przycisku powoduje dopisanie wyników do otwartego dokumentu.
 W przypadku posiadania innego pakietu niż *Microsoft Office*, jest tworzony i otwierany
 nowy plik *WynikiOporowa.docx*.
+- Przycisk `Do DXF` zapisuje rysunek zbrojeniowy ściany z wykazem stali do programu CAD,
+co opisano w części [Rysunek DXF](#rysunek-dxf). W przypadku ściany masywnej przycisk
+jest nieaktywny.
 - Przycisk `Aktualizuj` sprawdza, czy jest uruchomiona aktualna wersja pakietu oraz
 w razie potrzeby umożliwia pobranie i aktualizację do najnowszej wersji. Plik
 instalacyjny jest pobierany w tle, trzeba poczekać na jego pobranie. Następnie moduł
@@ -260,6 +263,41 @@ obiektu budowlanego, oddziaływanie wiatru według normy *PN-EN 1991-1-4* można
 przyciskiem `Zastosuj`. Przycisk i pole wiatru są nieczynne, gdy ściana nie wystaje
 ponad naziom (hp = 0). Zaznaczenie `Do notki` dołącza obliczenia z okna do notki
 obliczeniowej.
+
+### Rysunek DXF
+
+![Okno Do DXF](do_dxf.png)
+
+Przycisk `Do DXF` otwiera okno z ustawieniami rysunku. Element narysowany jest zawsze w
+skali 1:1 w milimetrach, a `Skala wydruku` zmienia tylko wielkość opisów, wymiarów i
+kreskowania. Po naciśnięciu `Zapisz` wybiera się nazwę pliku, a rysunek otwiera się w
+programie przypisanym do plików *.DXF*. Wybrane ustawienia są zapamiętywane razem z
+danymi elementu.
+
+Wykaz stali dotyczy odcinka ściany o podanej długości. Domyślnie jest to największa
+odległość między dylatacjami i dłuższego odcinka nie można podać.
+
+Rysunek zawiera przekrój ściany, pręty wyciągnięte z przekroju oraz wykaz stali.
+Skrajne pręty leżą przy otulinie, a pozostałe w równych odstępach, nie większych niż
+rozstaw przyjęty w obliczeniach. Rozstaw na rysunku może być więc mniejszy, a masa stali
+w wykazie nieco większa niż w notce obliczeniowej.
+Oprócz zbrojenia z obliczeń dodawane jest zbrojenie konstrukcyjne:
+- Spinki łączące siatki płyty ściennej, co najmniej 4 szt./m² według p. 9.6.4(2) normy
+*PN-EN 1992-1-1*.
+- Podkładki dystansowe między siatkami płyty fundamentowej, co najmniej 1 szt./m².
+- Strzemiona w ostrodze, o ile mieszczą się w jej szerokości.
+- Pręty ukośne w narożu od strony gruntu według książki *Konstrukcje żelbetowe według
+Eurokodu 2* Włodzimierza Starosolskiego: zbędne przy stopniu zbrojenia do 0,4%, przy
+stopniu do 1% przy co drugim pręcie głównym, a powyżej przy każdym. Gdy odsadzka jest
+krótsza niż grubość płyty fundamentowej albo za krótka na zakotwienie prętów, pręty
+ukośne dawane są zawsze. Przy uskoku naziomu większym niż 3 m naroże ma też skos
+200 × 200 mm, z prętem ukośnym przy każdym pręcie głównym.
+
+![Rysunek zbrojeniowy ściany oporowej](rysunek_dxf.png)
+
+Pręty dłuższe niż 12 m należy łączyć na zakład, długość zakładów nie jest ujęta w
+wykazie. Rysunek jest podstawą do dalszego opracowania w programie CAD i wymaga
+sprawdzenia przez projektanta.
 
 ### Ustawienia
 

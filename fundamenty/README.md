@@ -214,7 +214,11 @@ Jeżeli nie jest spełniony warunek to zbrojenie jest wymiarowane na zginanie zg
 z normą *PN-EN 1992-1-1* w przekroju cofniętym od krawędzi na odległość 0,15 wymiaru
 słupa lub ściany. Podane wartości powierzchni zbrojenia wymaganego `As,req`
 oraz założonego `As,prov` dotyczą zbrojenia na całej długości krawędzi fundamentu.
-W przypadku ław fundamentowych nie uwzględniono konstrukcyjnego zbrojenia podłużnego.
+Gdy pod częścią podstawy lub pod całą podstawą występuje odrywanie, przyjmowane jest
+takie samo zbrojenie dolne i górne, a podane wartości są sumą obu siatek. Każda z nich
+spełnia też warunek zbrojenia minimalnego.
+W przypadku ław fundamentowych nie uwzględniono konstrukcyjnego zbrojenia podłużnego,
+które wybiera się dopiero przy zapisie [rysunku DXF](#rysunek-dxf).
 W przypadku stóp fundamentowych momenty gnące są wyznaczane domyślnie
 *metodą wydzielonych wsporników prostokątnych*, alternatywnie można wybrać
 *metodę wydzielonych wsporników trapezowych* w oknie `Ustawienia`. W obu metodach
@@ -310,6 +314,9 @@ w przypadku stopy z rzutem i ostatnio oglądanym przekrojem obok siebie.
 Ponowne naciśnięcie przycisku powoduje dopisanie wyników do otwartego dokumentu.
 W przypadku posiadania innego pakietu niż *Microsoft Office*, jest tworzony i otwierany
 nowy plik *Nazwa_zadania.STO.DOCX* w lokalizacji zadania.
+- Przycisk `Do DXF` zapisuje rysunek zbrojeniowy fundamentu z wykazem stali do programu
+CAD, co opisano w części [Rysunek DXF](#rysunek-dxf). W przypadku stopy niezbrojonej
+przycisk jest nieaktywny.
 - Przycisk `Aktualizuj` sprawdza, czy jest uruchomiona aktualna wersja pakietu oraz w
 razie potrzeby umożliwia pobranie i aktualizację do najnowszej wersji. Plik instalacyjny
 jest pobierany w tle, trzeba poczekać na jego pobranie. Następnie moduł jest wyłączany
@@ -326,3 +333,40 @@ zostają zapisane jako domyślne do wymiarowania kolejnych miejsc.
 
 ![image](https://github.com/pkpkbud/fundamenty/assets/55211992/e88f781a-19ab-42cf-b5f1-507f2f21484c)
 
+### Rysunek DXF
+
+![Okno Do DXF w module stopy](do_dxf.png)
+
+Przycisk `Do DXF` otwiera okno z ustawieniami rysunku. Element narysowany jest zawsze w
+skali 1:1 w milimetrach, a `Skala wydruku` zmienia tylko wielkość opisów, wymiarów i
+kreskowania. Po naciśnięciu `Zapisz` wybiera się nazwę pliku, a rysunek otwiera się w
+programie przypisanym do plików *.DXF*. Wybrane ustawienia są zapamiętywane razem z
+danymi elementu.
+
+Rysunek stopy zawiera rzut, dwa przekroje, pręty wyciągnięte z przekrojów oraz wykaz
+stali dla podanej w oknie liczby jednakowych stóp. Położenie siatek jest takie jak w
+obliczeniach. Skrajne pręty leżą przy otulinie, a pozostałe w równych odstępach, nie
+większych niż rozstaw przyjęty w obliczeniach. Rozstaw na rysunku może być więc
+mniejszy, a masa stali w wykazie nieco większa niż w notce obliczeniowej. Pod górną
+siatkę dodawane są podkładki dystansowe, co najmniej 1 szt./m², o średnicy zależnej od
+wysokości stopy.
+
+![Rysunek zbrojeniowy stopy](rysunek_dxf.png)
+
+![Okno Do DXF w module ławy](do_dxf_lawa.png)
+
+W module ławy w ramce `Zbrojenie podłużne` wybiera się dodatkowo zbrojenie
+konstrukcyjne, które nie ma wpływu na obliczenia:
+- Pręty wzdłuż ławy. Ich przekrój porównywany jest z 20% zbrojenia głównego według
+p. 9.3.1.1(2) normy *PN-EN 1992-1-1*. Niespełnienie warunku zmienia tylko kolor tekstu.
+- Strzemiona pod ścianą, obejmujące pręty podłużne. Zastępują podkładki dystansowe.
+
+Ława, która nie wymaga zbrojenia obliczeniowego, rysowana jest z czterema prętami
+podłużnymi i strzemionami. Wykaz stali dotyczy długości ławy podanej na planszy głównej,
+a gdy opcja `Długość` jest odznaczona, długości odcinka podanej w oknie. Pręty dłuższe
+niż 12 m należy łączyć na zakład, długość zakładów nie jest ujęta w wykazie.
+
+![Rysunek zbrojeniowy ławy](rysunek_dxf_lawa.png)
+
+Rysunek nie zawiera prętów startowych słupa lub ściany. Rysunek jest podstawą do
+dalszego opracowania w programie CAD i wymaga sprawdzenia przez projektanta.
